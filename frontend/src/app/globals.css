@@ -1,0 +1,2 @@
+@tailwind base;@tailwind components;@tailwind utilities;
+:root{color-scheme:dark}body{background:#050505;color:#f8f2e6}.glass{background:linear-gradient(135deg,rgba(255,255,255,.08),rgba(255,255,255,.03));border:1px solid rgba(214,168,71,.18);backdrop-filter:blur(18px)}.gold-gradient{background:linear-gradient(135deg,#f6d77a,#b88625)}
