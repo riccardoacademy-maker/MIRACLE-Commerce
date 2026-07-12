@@ -1,0 +1,4 @@
+export type Store={id:number;slug:string;name:string;logo:string;colors:string;slogan:string;default_currency:string;language:string;email:string;whatsapp:string;iban:string;account_name:string;published:boolean};
+export type Product={id:number;store_id:number;title:string;description:string;category:string;images:string;price:number;cost:number;margin:number;supplier_link:string;supplier_name:string;variants:string;tags:string;status:'active'|'draft'|'archived'};
+export type Order={id:number;store_id:number;customer_name:string;email:string;phone:string;address:string;products:string;quantity:number;total:number;status:string;created_at:string};
+export type Analytics={revenue:number;profit:number;orders:number;products:number;top_products:Record<string,number>;revenue_chart:Record<string,number>;visitors:null;conversion:null;tracking_message:string};
