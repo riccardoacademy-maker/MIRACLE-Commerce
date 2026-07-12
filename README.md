@@ -1,32 +1,21 @@
 # MIRACLE Commerce
 
-MIRACLE Commerce is a professional black-and-gold SaaS commerce platform with a separated owner dashboard and public ecommerce storefronts.
+MIRACLE Commerce is a professional SaaS commerce operating system with a premium black-and-gold dashboard and separated public storefronts.
 
 ## Stack
 
 - Frontend: Next.js 15, React, TypeScript, Tailwind CSS, Framer Motion, Recharts, React Hook Form
-- Backend: FastAPI, SQLModel, SQLite for development, PostgreSQL-ready through `DATABASE_URL`
-- Deploy: Docker, Vercel for the frontend, Render for the backend
+- Backend: FastAPI, SQLModel, SQLite for development, PostgreSQL-ready via `DATABASE_URL`
+- Deploy: Docker, Vercel frontend, Render backend
 
-## Local development
-
-Backend:
+## Development
 
 ```bash
-cd backend
-python -m pip install -r requirements.txt
-uvicorn app.main:app --reload
+cd backend && pip install -r requirements.txt && uvicorn app.main:app --reload
+cd frontend && npm install && npm run dev
 ```
 
-Frontend:
-
-```bash
-cd frontend
-npm install
-npm run dev
-```
-
-Default owner login for development is `owner@miracle.test` with password `Miracle123!`.
+Default owner login: `owner@miracle.test` / `Miracle123!`.
 
 ## Docker
 
@@ -34,22 +23,10 @@ Default owner login for development is `owner@miracle.test` with password `Mirac
 docker compose up --build
 ```
 
-## Real application flow
+## Features
 
-1. Sign in at `/login`.
-2. Open `/stores` and create a store with name, slug, slogan, logo, colors, language, currency and payment/contact data.
-3. Open `/products`, select a store, upload product images from the computer and add manual products.
-4. Visit `/store/{slug}` to see the separated public ecommerce site.
-5. A visitor adds products to the cart and checks out.
-6. The backend saves the order in the database.
-7. `/dashboard`, `/orders` and `/analytics` calculate revenue, orders, products, profit and best sellers from real database rows only.
-
-## API coverage
-
-- `POST /stores`, `GET /stores`, `GET /stores/{slug}`, `PATCH /stores/{id}`, `DELETE /stores/{id}`
-- `POST /products`, `GET /stores/{store_id}/products`, `PATCH /products/{id}`, `DELETE /products/{id}`
-- `POST /orders`, `GET /stores/{store_id}/orders`
-- `GET /stores/{store_id}/analytics`
-- `POST /uploads/images`
-
-Visitor and conversion tracking are intentionally not invented. Until a tracking subsystem is added, analytics returns `Tracking visite non ancora configurato`.
+- JWT authentication with hashed passwords.
+- Manual product management with supplier fields, variants, tags, margin and status.
+- Store generator that creates separated online storefront routes.
+- Orders, payment settings and analytics REST APIs.
+- Premium dashboard with metrics, charts, recent orders, top products, skeleton loading and responsive glassmorphism UI.
