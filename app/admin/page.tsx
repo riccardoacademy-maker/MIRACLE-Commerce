@@ -1,0 +1,1 @@
+import {getSession} from "@/lib/auth";import {redirect} from "next/navigation";import AdminPanel from "@/components/AdminPanel";export default async function Admin(){const s=await getSession();if(!s)redirect("/login");if(s.role!=="admin")redirect("/dashboard");return <AdminPanel session={s}/>}

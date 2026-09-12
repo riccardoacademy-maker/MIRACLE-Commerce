@@ -1,0 +1,1 @@
+import {getSession} from "@/lib/auth";import {redirect} from "next/navigation";import UserWorkspace from "@/components/UserWorkspace";export default async function Dashboard(){const s=await getSession();if(!s)redirect("/login");if(s.role==="admin")redirect("/admin");return <UserWorkspace session={s}/>}

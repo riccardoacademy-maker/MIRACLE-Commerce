@@ -1,0 +1,1 @@
+import LoginForm from "@/components/LoginForm";export default function LoginPage(){return <main className="authPage"><div className="authCard"><div className="brand center"><span className="mark">M</span><span>MIRACLE <b>AI WORK</b></span></div><h1>Accedi al tuo workspace</h1><p>Inserisci le credenziali fornite dal tuo amministratore.</p><LoginForm/></div></main>}
